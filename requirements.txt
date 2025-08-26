@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+flask-mail
+flask-socketio
+werkzeug
+python-dotenv

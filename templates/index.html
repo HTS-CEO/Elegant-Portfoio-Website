@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ content.name }} - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff9900;
+            --secondary: #ff6b35;
+            --accent: #f7931e;
+            --dark: #121212;
+            --light: #f9fafb;
+            --gray: #e7e7e7;
+            --text: #333;
+            --text-light: #555;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-hover: linear-gradient(135deg, var(--secondary), var(--accent));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        body.dark-mode {
+            background: var(--dark);
+            color: #f5f5f5;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 153, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(247, 147, 30, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.5;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        ::selection {
+            background: var(--gradient);
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            z-index: 1000;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            background: rgba(255, 153, 0, 0.2);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1000;
+            color: var(--text);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            background: rgba(255, 153, 0, 0.2);
+        }
+
+        .dark-mode .theme-toggle {
+            color: #f5f5f5;
+        }
+
+        .live-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px 15px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 999;
+        }
+
+        .dark-mode .live-counter {
+            background: rgba(34, 34, 34, 0.9);
+        }
+
+        header {
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 153, 0, 0.05) 50%, transparent 70%);
+            animation: heroShift 15s ease-in-out infinite;
+        }
+
+        @keyframes heroShift {
+            0%, 100% { transform: translateX(-100px) rotate(0deg); }
+            50% { transform: translateX(100px) rotate(2deg); }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 20px;
+            font-weight: 700;
+            transition: var(--transition);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dark-mode h1 {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            color: var(--text-light);
+            opacity: 0;
+            animation: slideUp 1s ease 0.5s forwards;
+        }
+
+        .dark-mode .tagline {
+            color: #bbb;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-section {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+            opacity: 0;
+            animation: slideUp 1s ease 0.6s forwards;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .dark-mode .about-text {
+            color: #bbb;
+        }
+
+        .disciplines {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 1s ease 0.7s forwards;
+        }
+
+        .discipline {
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .discipline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            z-index: -1;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .discipline:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .discipline:hover::before,
+        .discipline.active::before {
+            transform: scaleX(1);
+        }
+
+        .discipline:hover,
+        .discipline.active {
+            color: white;
+        }
+
+        .industries {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 1s ease 0.9s forwards;
+        }
+
+        .industry {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .dark-mode .industry {
+            color: #999;
+        }
+
+        .industry::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .industry:hover {
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        .industry:hover::after,
+        .industry.active::after {
+            width: 100%;
+        }
+
+        .industry.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .social {
+            margin-top: 40px;
+            opacity: 0;
+            animation: slideUp 1s ease 1.1s forwards;
+        }
+
+        .social a {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .dark-mode .social a {
+            color: #999;
+        }
+
+        .social a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, var(--primary), transparent);
+            transform: translate(-50%, -50%);
+            transition: var(--transition);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .social a:hover {
+            color: var(--primary);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        .social a:hover::before {
+            width: 60px;
+            height: 60px;
+            opacity: 0.2;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .projects-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            transform-origin: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .section-title.animate::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .dark-mode .project-card {
+            background: rgba(34, 34, 34, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .project-card:hover .project-image::before {
+            opacity: 0.2;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.9);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.15);
+            filter: brightness(1.1);
+        }
+
+        .project-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .dark-mode .project-description {
+            color: #bbb;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(255, 153, 0, 0.1);
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            color: var(--primary);
+            border: 1px solid rgba(255, 153, 0, 0.2);
+            transition: var(--transition-fast);
+            font-weight: 500;
+        }
+
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .dark-mode .tag {
+            background: rgba(255, 153, 0, 0.15);
+            border-color: rgba(255, 153, 0, 0.3);
+        }
+
+        .nda-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .nda-overlay i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .nda-overlay p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .project-card.nda:hover .nda-overlay {
+            opacity: 1;
+        }
+
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.03), rgba(255, 107, 53, 0.03));
+            text-align: center;
+            position: relative;
+        }
+
+        .dark-mode .contact-section {
+            background: linear-gradient(135deg, rgba(255, 153, 0, 0.02), rgba(255, 107, 53, 0.02));
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-method::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.1;
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+        }
+
+        .contact-method:hover::before {
+            left: 0;
+        }
+
+        .dark-mode .contact-method {
+            background: rgba(34, 34, 34, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-method:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-method:hover .contact-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .contact-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dark-mode .contact-info {
+            color: #bbb;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+
+        .dark-mode .contact-form {
+            background: rgba(34, 34, 34, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .dark-mode .form-group label {
+            color: #f5f5f5;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 153, 0, 0.3);
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .dark-mode .form-control {
+            background: rgba(34, 34, 34, 0.9);
+            color: white;
+            border-color: rgba(255, 153, 0, 0.4);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
+            transform: scale(1.01);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 15px 30px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.4);
+        }
+
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(0, 200, 83, 0.2);
+            color: #00c853;
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(255, 51, 51, 0.2);
+            color: #ff3333;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, var(--dark), #1a1a1a);
+            color: white;
+            position: relative;
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(135deg, #0a0a0a, #111);
+        }
+
+        .footer-text {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+
+        .nda-input-container {
+            margin-top: 30px;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .nda-input-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nda-input {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nda-input input {
+            padding: 15px 20px;
+            border: 2px solid rgba(255, 153, 0, 0.3);
+            border-radius: 25px;
+            font-family: 'Inter', sans-serif;
+            width: 250px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nda-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
+            transform: scale(1.02);
+        }
+
+        .dark-mode .nda-input input {
+            background: rgba(34, 34, 34, 0.9);
+            color: white;
+            border-color: rgba(255, 153, 0, 0.4);
+        }
+
+        .nda-input button {
+            padding: 15px 25px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nda-input button:hover {
+            background: var(--gradient-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.4);
+        }
+
+        .nda-error {
+            color: #ff3333;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .lock-animation {
+            display: inline-block;
+            transition: var(--transition);
+            margin-left: 10px;
+        }
+
+        .name:hover .lock-animation {
+            transform: translateY(-3px) rotate(10deg);
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .fade-in.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: var(--transition);
+        }
+
+        .fade-in-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: var(--transition);
+        }
+
+        .fade-in-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stagger-1 {
+            transition-delay: 0.1s;
+        }
+
+        .stagger-2 {
+            transition-delay: 0.2s;
+        }
+
+        .stagger-3 {
+            transition-delay: 0.3s;
+        }
+
+        .stagger-4 {
+            transition-delay: 0.4s;
+        }
+
+        .stagger-5 {
+            transition-delay: 0.5s;
+        }
+
+        .stagger-6 {
+            transition-delay: 0.6s;
+        }
+
+        .parallax-element {
+            transform: translateZ(0);
+            transition: transform 0.1s ease-out;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: var(--gradient);
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .chatbot-toggle i {
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle.active i {
+            transform: rotate(180deg);
+        }
+
+        .chatbot-toggle .notification {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ff3333;
+            border-radius: 50%;
+            color: white;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-toggle .notification.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            max-height: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            transform: translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dark-mode .chatbot-window {
+            background: rgba(34, 34, 34, 0.95);
+        }
+
+        .chatbot-window.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .chatbot-header {
+            padding: 15px 20px;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chatbot-message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            position: relative;
+            animation: fadeInUp 0.3s ease forwards;
+        }
+
+        .chatbot-message.user {
+            align-self: flex-end;
+            background: var(--gradient);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-message.bot {
+            align-self: flex-start;
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text);
+            border-bottom-left-radius: 5px;
+        }
+
+        .dark-mode .chatbot-message.bot {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f5f5f5;
+        }
+
+        .chatbot-input-container {
+            padding: 15px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dark-mode .chatbot-input-container {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 25px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode .chatbot-input {
+            background: rgba(34, 34, 34, 0.9);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .chatbot-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(255, 153, 0, 0.2);
+        }
+
+        .chatbot-send {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-send i {
+            font-size: 1rem;
+        }
+
+        .chatbot-typing {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chatbot-typing.active {
+            opacity: 1;
+        }
+
+        .chatbot-typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-light);
+            border-radius: 50%;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .dark-mode .chatbot-typing-dot {
+            background: #bbb;
+        }
+
+        .chatbot-typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .chatbot-typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .chatbot-typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+
+        .chatbot-welcome {
+            padding: 15px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .dark-mode .chatbot-welcome {
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: clamp(2rem, 8vw, 3rem);
+            }
+
+            .tagline {
+                font-size: 1.3rem;
+            }
+
+            .disciplines {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .industries {
+                gap: 10px;
+                margin-bottom: 40px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .nda-input {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nda-input input {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .contact-form {
+                padding: 30px;
+            }
+
+            .chatbot-container {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .chatbot-window {
+                width: 300px;
+                max-height: 400px;
+            }
+
+            .live-counter {
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .logo,
+            .theme-toggle {
+                top: 15px;
+            }
+
+            .logo {
+                left: 15px;
+            }
+
+            .theme-toggle {
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+
+            header {
+                padding: 100px 0 60px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .project-card,
+            .contact-method {
+                padding: 25px;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+
+            .chatbot-window {
+                width: calc(100% - 40px);
+                right: 20px;
+                max-height: 60vh;
+            }
+
+            .live-counter {
+                bottom: 15px;
+                left: 15px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .performance-mode * {
+            animation-duration: 0.1s !important;
+            transition-duration: 0.1s !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <div class="logo">{{ content.logo_text }}</div>
+    <button class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div id="liveCounter" class="live-counter">
+        <i class="fas fa-users"></i>
+        <span id="visitorCount">0</span> visitors online
+    </div>
+
+    <header>
+        <div class="hero-background"></div>
+        <div class="floating-elements" id="floatingElements"></div>
+
+        <h1 class="name">{{ content.name }} <span class="lock-animation"><i class="fas fa-lock"></i></span></h1>
+        <p class="tagline">{{ content.tagline }}</p>
+
+        {% if content.about %}
+        <div class="about-section">
+            <p class="about-text">{{ content.about }}</p>
+        </div>
+        {% endif %}
+
+        <div class="disciplines">
+            <div class="discipline active" data-discipline="all">All</div>
+            {% for discipline in disciplines %}
+            <div class="discipline" data-discipline="{{ discipline.name }}">{{ discipline.display_name }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="industries">
+            <div class="industry active" data-industry="all">All</div>
+            {% for industry in industries %}
+            <div class="industry" data-industry="{{ industry.name }}">{{ industry.display_name }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="nda-input-container" id="ndaInputContainer">
+            <div class="nda-input">
+                <input type="password" id="ndaCode" placeholder="Enter NDA Code">
+                <button id="submitNda">Submit</button>
+            </div>
+            <div class="nda-error" id="ndaError">Invalid NDA code. Please try again.</div>
+        </div>
+
+        <div class="social">
+            <a href="{{ content.linkedin_url }}" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="{{ content.github_url }}" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:{{ content.contact_email }}"><i class="fas fa-envelope"></i></a>
+        </div>
+    </header>
+
+    <section class="projects-section container">
+        <h2 class="section-title fade-in" id="projectsTitle">Featured Projects</h2>
+
+        <div class="projects-grid" id="projectsGrid">
+            {% for item in portfolio_items %}
+            <div class="project-card fade-in stagger-{{ loop.index % 6 + 1 }} {% if item.nda %}nda{% endif %}"
+                data-disciplines="{{ item.disciplines }}" data-industries="{{ item.industries }}">
+                <div class="project-image">
+                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" alt="{{ item.title }}"
+                        loading="lazy">
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">{{ item.title }}</h3>
+                    <p class="project-description">{{ item.description }}</p>
+                    <div class="project-tags">
+                        {% set tags = item.tags|from_json %}
+                        {% for tag in tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% if item.nda %}
+                <div class="nda-overlay">
+                    <i class="fas fa-lock"></i>
+                    <p>NDA Protected Content</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title fade-in" id="contactTitle">Let's Connect</h2>
+            <p class="fade-in stagger-1" style="font-size: 1.1rem; margin-bottom: 20px; color: var(--text-light);">Ready
+                to collaborate on innovative projects? Get in touch!</p>
+
+            <div class="contact-container">
+                <div class="contact-methods">
+                    <div class="contact-method fade-in stagger-1">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">{{ content.contact_email }}</p>
+                    </div>
+
+                    <div class="contact-method fade-in stagger-2">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h3 class="contact-title">Phone</h3>
+                        <p class="contact-info">{{ content.contact_phone }}</p>
+                    </div>
+
+                    <div class="contact-method fade-in stagger-3">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3 class="contact-title">Location</h3>
+                        <p class="contact-info">{{ content.contact_location }}</p>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-in stagger-4">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                        <div class="form-message" id="formMessage"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">{{ content.footer_text }}</p>
+        <div class="footer-links">
+            <a href="#" class="footer-link">Privacy Policy</a>
+            <a href="#" class="footer-link">Terms of Service</a>
+            <a href="#" class="footer-link">Sitemap</a>
+        </div>
+    </footer>
+
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+            <div class="notification" id="chatbotNotification"></div>
+        </div>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header">
+                <h3>Portfolio Assistant</h3>
+                <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-welcome">
+                    <p>Hi there! I'm your AI assistant. Ask me about {{ content.name }}'s projects, skills, or
+                        experience.</p>
+                </div>
+            </div>
+            <div class="chatbot-typing" id="chatbotTyping">
+                <div class="chatbot-typing-dot"></div>
+                <div class="chatbot-typing-dot"></div>
+                <div class="chatbot-typing-dot"></div>
+            </div>
+            <div class="chatbot-input-container">
+                <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Type your message...">
+                <button class="chatbot-send" id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script>
+        const state = {
+            selectedDiscipline: 'all',
+            selectedIndustry: 'all',
+            ndaUnlocked: false,
+            reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            chatSessionId: 'session_' + Math.random().toString(36).substr(2, 9),
+            hasNewMessage: false
+        };
+
+        if (state.reducedMotion) {
+            document.body.classList.add('performance-mode');
+        }
+
+        const socket = io();
+
+        socket.on('connect', () => {
+            console.log('Connected to WebSocket');
+        });
+
+        socket.on('visitor_count', (data) => {
+            document.getElementById('visitorCount').textContent = data.count;
+        });
+
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+
+            if (body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        const scrollIndicator = document.getElementById('scrollIndicator');
+
+        function updateScrollIndicator() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollIndicator.style.width = scrollPercent + '%';
+        }
+
+        window.addEventListener('scroll', updateScrollIndicator);
+
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)'];
+
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 20 + 's';
+                element.style.background = colors[Math.floor(Math.random() * colors.length)];
+                element.style.width = element.style.height = (Math.random() * 15 + 10) + 'px';
+                container.appendChild(element);
+            }
+        }
+
+        createFloatingElements();
+
+        const disciplines = document.querySelectorAll('.discipline');
+        const industries = document.querySelectorAll('.industry');
+
+        disciplines.forEach(discipline => {
+            discipline.addEventListener('click', () => {
+                disciplines.forEach(d => d.classList.remove('active'));
+                discipline.classList.add('active');
+                state.selectedDiscipline = discipline.dataset.discipline;
+                filterProjects();
+            });
+        });
+
+        industries.forEach(industry => {
+            industry.addEventListener('click', () => {
+                industries.forEach(i => i.classList.remove('active'));
+                industry.classList.add('active');
+                state.selectedIndustry = industry.dataset.industry;
+                filterProjects();
+            });
+        });
+
+        function filterProjects() {
+            const projectCards = document.querySelectorAll('.project-card');
+
+            projectCards.forEach(card => {
+                const cardDisciplines = JSON.parse(card.dataset.disciplines || '[]');
+                const cardIndustries = JSON.parse(card.dataset.industries || '[]');
+
+                const disciplineMatch = state.selectedDiscipline === 'all' ||
+                    cardDisciplines.includes(state.selectedDiscipline);
+                const industryMatch = state.selectedIndustry === 'all' ||
+                    cardIndustries.includes(state.selectedIndustry);
+
+                if (disciplineMatch && industryMatch) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 400);
+                }
+            });
+        }
+
+        const nameElement = document.querySelector('.name');
+        const ndaInputContainer = document.getElementById('ndaInputContainer');
+        const ndaCodeInput = document.getElementById('ndaCode');
+        const submitNda = document.getElementById('submitNda');
+        const ndaError = document.getElementById('ndaError');
+
+        nameElement.addEventListener('click', () => {
+            if (ndaInputContainer.style.display === 'block') {
+                ndaInputContainer.style.display = 'none';
+                ndaInputContainer.classList.remove('show');
+            } else {
+                ndaInputContainer.style.display = 'block';
+                setTimeout(() => ndaInputContainer.classList.add('show'), 10);
+            }
+        });
+
+        submitNda.addEventListener('click', handleNdaSubmission);
+        ndaCodeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleNdaSubmission();
+        });
+
+        function handleNdaSubmission() {
+            const code = ndaCodeInput.value.trim();
+            if (code === 'rantilini123' || code === 'nda2025' || code === 'unlock') {
+                ndaError.style.display = 'none';
+                state.ndaUnlocked = true;
+
+                const successMessage = document.createElement('div');
+                successMessage.style.cssText = `
+                    color: #00ff88; margin-top: 15px; font-size: 0.9rem;
+                    animation: fadeInUp 0.5s ease forwards;
+                `;
+                successMessage.textContent = '✓ NDA access granted! Protected content unlocked.';
+
+                ndaInputContainer.appendChild(successMessage);
+
+                document.querySelectorAll('.nda-overlay').forEach(overlay => {
+                    overlay.style.display = 'none';
+                });
+
+                setTimeout(() => {
+                    ndaInputContainer.style.display = 'none';
+                    ndaInputContainer.classList.remove('show');
+                }, 2000);
+            } else {
+                ndaError.style.display = 'block';
+                ndaCodeInput.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => ndaCodeInput.style.animation = '', 500);
+            }
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+
+                    if (entry.target.classList.contains('section-title')) {
+                        entry.target.classList.add('animate');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        function observeElements() {
+            document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .section-title').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        observeElements();
+
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('formMessage');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            formMessage.style.display = 'none';
+            formMessage.className = 'form-message';
+
+            const formData = new FormData(this);
+            const formValues = Object.fromEntries(formData.entries());
+
+            fetch('/submit_contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formValues)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        formMessage.textContent = 'Thank you for your message! I will get back to you soon.';
+                        formMessage.className = 'form-message success';
+                        formMessage.style.display = 'block';
+                        contactForm.reset();
+                    } else {
+                        formMessage.textContent = 'There was an error sending your message. Please try again.';
+                        formMessage.className = 'form-message error';
+                        formMessage.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    formMessage.textContent = 'There was an error sending your message. Please try again.';
+                    formMessage.className = 'form-message error';
+                    formMessage.style.display = 'block';
+                });
+        });
+
+        let ticking = false;
+
+        function updateParallax() {
+            if (!ticking && !state.reducedMotion) {
+                requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const parallaxElements = document.querySelectorAll('.parallax-element');
+
+                    parallaxElements.forEach(element => {
+                        const speed = element.dataset.speed || 0.5;
+                        const yPos = -(scrolled * speed);
+                        element.style.transform = `translateY(${yPos}px)`;
+                    });
+
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', updateParallax);
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelectorAll('img').forEach(img => {
+                    if (img.complete && img.naturalHeight === 0) {
+                        img.src = 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&h=400&fit=crop';
+                    }
+                });
+            }, 1000);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function createParticleSystem() {
+            const canvas = document.createElement('canvas');
+            canvas.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -1;
+                opacity: 0.6;
+            `;
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            const particleCount = 50;
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 0.5,
+                        vy: (Math.random() - 0.5) * 0.5,
+                        size: Math.random() * 2 + 1,
+                        opacity: Math.random() * 0.5 + 0.2
+                    });
+                }
+            }
+
+            function updateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(particle => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+
+                    if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+
+                    const gradient = ctx.createRadialGradient(
+                        particle.x, particle.y, 0,
+                        particle.x, particle.y, particle.size * 10
+                    );
+
+                    gradient.addColorStop(0, `rgba(255, 153, 0, ${particle.opacity})`);
+                    gradient.addColorStop(1, 'rgba(255, 153, 0, 0)');
+
+                    ctx.fillStyle = gradient;
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.size * 10, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (!state.reducedMotion) {
+                    requestAnimationFrame(updateParticles);
+                }
+            }
+
+            resizeCanvas();
+            createParticles();
+
+            if (!state.reducedMotion) {
+                updateParticles();
+            }
+
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                particles.length = 0;
+                createParticles();
+            });
+        }
+
+        setTimeout(createParticleSystem, 1000);
+
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotWindow = document.getElementById('chatbotWindow');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotTyping = document.getElementById('chatbotTyping');
+        const chatbotNotification = document.getElementById('chatbotNotification');
+
+        let isChatOpen = false;
+
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatbotWindow.classList.add('active');
+                chatbotToggle.classList.add('active');
+                chatbotNotification.classList.remove('active');
+                state.hasNewMessage = false;
+                loadChatHistory();
+            } else {
+                chatbotWindow.classList.remove('active');
+                chatbotToggle.classList.remove('active');
+            }
+        }
+
+        function addMessage(message, isBot = false) {
+            const messageElement = document.createElement('div');
+            messageElement.className = `chatbot-message ${isBot ? 'bot' : 'user'}`;
+            messageElement.textContent = message;
+            chatbotMessages.appendChild(messageElement);
+            messageElement.scrollIntoView({ behavior: 'smooth' });
+
+            if (!isChatOpen && !isBot) {
+                state.hasNewMessage = true;
+                chatbotNotification.classList.add('active');
+                chatbotNotification.textContent = '1';
+            }
+        }
+
+        function showTypingIndicator(show) {
+            chatbotTyping.style.opacity = show ? '1' : '0';
+        }
+
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, false);
+            chatbotInput.value = '';
+
+            showTypingIndicator(true);
+
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message,
+                    session_id: state.chatSessionId
+                })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    showTypingIndicator(false);
+                    if (data.response) {
+                        addMessage(data.response, true);
+                    } else if (data.error) {
+                        addMessage("Sorry, I encountered an error. Please try again later.", true);
+                    }
+                })
+                .catch(error => {
+                    showTypingIndicator(false);
+                    addMessage("Sorry, I'm having trouble connecting. Please try again later.", true);
+                });
+        }
+
+        function loadChatHistory() {
+            fetch(`/api/chat_history?session_id=${state.chatSessionId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        chatbotMessages.innerHTML = '';
+                        data.forEach(msg => {
+                            addMessage(msg.message, msg.is_bot);
+                        });
+                    }
+                });
+        }
+
+        chatbotToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleChat();
+        });
+
+        chatbotClose.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleChat();
+        });
+
+        chatbotSend.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        document.addEventListener('click', (e) => {
+            if (isChatOpen && !chatbotWindow.contains(e.target) && e.target !== chatbotToggle) {
+                toggleChat();
+            }
+        });
+
+        addMessage("Hello! I'm your AI assistant. How can I help you today?", true);
+    </script>
+</body>
+
+</html>
